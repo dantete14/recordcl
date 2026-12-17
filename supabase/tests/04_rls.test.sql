@@ -81,3 +81,8 @@ select test.login(test.uid('peleador@demo.recordcl.cl'));
 select test.throws($$ select public.log_audit('falso', 'x', '1') $$, 'log_audit no invocable');
 select test.login(null);
 select test.throws($$ select public.log_audit('falso', 'x', '1') $$, 'log_audit no invocable por anon');
+-- test: anónimo no puede invocar acciones de cuenta
+select test.login(null);
+select test.throws($$ select public.activate_role('peleador') $$, 'activate_role anon');
+select test.throws($$ select public.set_my_identity('rut', '12345678-5') $$, 'set_my_identity anon');
+select test.throws($$ select public.grant_role(gen_random_uuid(), 'moderador') $$, 'grant_role anon');
